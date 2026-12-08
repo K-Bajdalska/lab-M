@@ -1,11 +1,2 @@
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100%;
-}
-
-body {
-  background: url("https://placehold.co/100x100/FFFFFF/EFEFEF/png?text=56637");
-  font-family: 'Trebuchet MS', Arial, sans-serif;
-}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

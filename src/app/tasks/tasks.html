@@ -1,47 +1,51 @@
 <div class="container">
     <form class="new-task">
         <div class="form-group">
-            <label for="title">Title</label>
-            <input type="text" id="title" name="title" [(ngModel)]="newTask.title" class="form-control" [disabled]="isProcessing" />
+            <mat-form-field appearance="outline">
+                <mat-label>Title</mat-label>
+                <input matInput type="text" id="title" name="title" [(ngModel)]="newTask.title"
+                    [disabled]="isProcessing" />
+                <mat-hint>Enter the task title</mat-hint>
+            </mat-form-field>
         </div>
         <div class="form-group">
-            <label for="deadline">Deadline</label>
-            <input type="date" id="deadline" name="deadline" [(ngModel)]="newTask.deadline" class="form-control" [disabled]="isProcessing" />
+            <mat-form-field appearance="outline">
+                <mat-label>Deadline</mat-label>
+                <input matInput [matDatepicker]="picker" [value]="deadlineDate"
+                    (dateChange)="updateDeadline($event.value)" [disabled]="isProcessing" />
+                <mat-hint>Choose the task deadline</mat-hint>
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
         </div>
         <div class="form-group">
-            <button type="button" class="btn btn-primary" (click)="addTask()" [disabled]="isProcessing">
+            <button matButton="filled" type="button" (click)="addTask()" [disabled]="isProcessing || !canAddTask()">
                 {{ isProcessing ? "Processing..." : "Add Task" }}
             </button>
         </div>
         <div class="form-group">
-            <button
-                type="button"
-                class="btn btn-primary"
-                (click)="archiveCompleted()"
-                [disabled]="isProcessing">
+            <button matButton="outlined" type="button" (click)="archiveCompleted()" [disabled]="isProcessing"
+                [disabled]="isProcessing || !canArchiveCompleted()">
                 Archive Completed
             </button>
         </div>
     </form>
-        <div class="tasks">
-            @for ( task of tasks; track task.id) {
-                <div class="task" [class.completed]="task.completed">
-                    <div class="title">{{ task.title }}</div>
-                    <div class="deadline">
-                        @if (task.deadline) {
-                            <span>{{ task.deadline }}</span>
-                        }
-                    </div>
-                    <div class="actions">
-                        <input 
-                            type="checkbox"
-                            [(ngModel)]="task.completed"
-                            (change)="handleChange(task)" 
-                        />
-                    </div>
+    <div class="tasks">
+        @for (task of tasks; track task.id) {
+        <mat-card class="task" [class.completed]="task.completed">
+            <mat-card-content>
+                <div class="title">{{ task.title }}</div>
+                <div class="deadline">
+                    @if (task.deadline) {
+                    <span>{{ task.deadline }}</span>
+                    }
                 </div>
-            }
-        </div> 
+                <div class="actions">
+                    <mat-checkbox [(ngModel)]="task.completed" (change)="handleChange(task)">
+                    </mat-checkbox>
+                </div>
+            </mat-card-content>
+        </mat-card>
+        }
+    </div>
 </div>
-
-

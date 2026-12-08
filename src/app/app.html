@@ -1,11 +1,10 @@
 <div class="app">
-    <header>
-        <h1>Backend-Based Task Manager</h1>
-        <nav>
-            <a routerLink="/tasks" routerLinkActive="active">Tasks</a>
-            <a routerLink="/archive" routerLinkActive="active">Archive</a>
-        </nav>
-    </header>
+    <mat-toolbar color="primary">
+        <span>Backend-Based Task Manager</span>
+        <span class="spacer"></span>
+        <a mat-button routerLink="/tasks" routerLinkActive="active">Tasks</a>
+        <a mat-button routerLink="/archive" routerLinkActive="active">Archive</a>
+    </mat-toolbar>
 
     <main class="router-outlet">
         <router-outlet></router-outlet>

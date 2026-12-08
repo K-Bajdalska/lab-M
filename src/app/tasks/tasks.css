@@ -2,7 +2,7 @@
     max-width: 900px;
     margin: 40px auto;
     padding: 25px;
-    background-color: #f0f7ee;
+    background-color: var(--mat-sys-surface-container);
     border-radius: 12px;
 }
 
@@ -12,7 +12,7 @@
     gap: 18px;
     margin-bottom: 30px;
     padding: 25px;
-    background-color: #ffffff;
+    background-color: var(--mat-sys-surface-container);
     border: 1px solid #afdedc;
     border-radius: 12px;
 }
@@ -23,51 +23,8 @@
     gap: 7px;
 }
 
-.form-group label {
-    color: #3b4a47;
-    font-weight: 600;
-    font-size: 15px;
-}
-
-.form-control {
+mat-form-field {
     width: 100%;
-    box-sizing: border-box;
-    padding: 11px 13px;
-    border: 1px solid #c4d7f2;
-    border-radius: 7px;
-    background-color: #f0f7ee;
-    color: #3b4a47;
-    font-family: inherit;
-    font-size: 15px;
-}
-
-.form-control:focus {
-    outline: none;
-    border-color: #91a8a4;
-}
-
-.btn {
-    padding: 11px 20px;
-    border: none;
-    border-radius: 7px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.btn-primary {
-    background-color: #91a8a4;
-    color: #ffffff;
-}
-
-.btn-primary:hover:not(:disabled) {
-    background-color: #718b86;
-}
-
-.btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
 }
 
 .tasks {
@@ -76,25 +33,20 @@
     gap: 12px;
 }
 
-.task {
+.task mat-card-content {
     display: grid;
     grid-template-columns: 1fr 180px 40px;
     align-items: center;
     gap: 15px;
-    padding: 18px 20px;
-    background-color: #ffffff;
-    border: 1px solid #afdedc;
-    border-radius: 10px;
 }
-
 .title {
-    color: #3b4a47;
+    color: var(--mat-sys-on-surface);
     font-size: 17px;
     font-weight: 600;
 }
 
 .deadline {
-    color: #91a8a4;
+    color: var(--mat-sys-on-surface);
     font-size: 14px;
 }
 
@@ -103,19 +55,12 @@
     justify-content: center;
 }
 
-.actions input[type="checkbox"] {
-    width: 19px;
-    height: 19px;
-    accent-color: #91a8a4;
-    cursor: pointer;
-}
-
 .task.completed {
-    background-color: #e1eee9;
+   background-color: var(--mat-sys-surface-container);
     opacity: 0.75;
 }
 
 .task.completed .title {
     text-decoration: line-through;
-    color: #91a8a4;
+    color: var(--mat-sys-on-surface);
 }

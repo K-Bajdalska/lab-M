@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
 import { Tasks as TasksService } from '../tasks';
 import { Task } from '../task';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-archive',
-  imports: [],
+  imports: [MatButtonModule, MatCardModule],
   templateUrl: './archive.html',
   styleUrl: './archive.css',
 })

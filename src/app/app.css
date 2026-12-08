@@ -6,45 +6,25 @@
     padding: 0;
 }
 
-header {
-    background-color: #91a8a4;
-    color: #f0f7ee;
-    padding: 25px 20px 20px;
-    text-align: center;
+.spacer {
+    flex: 1 1 auto;
+}
+
+mat-toolbar {
+    background-color: var(--mat-sys-surface-container);
+    color: var(--mat-sys-on-surface);
     box-shadow: 0 3px 8px rgba(59, 74, 71, 0.12);
 }
 
-header h1 {
-    margin: 0 0 20px;
-    font-size: 26px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-}
-
-nav a {
-    padding: 10px 22px;
-    border-radius: 8px;
-    color: #f0f7ee;
+mat-toolbar a {
+    color: var(--mat-sys-on-surface);
     text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    transition: background-color 0.2s, color 0.2s;
+    margin-left: 8px;
 }
 
-nav a:hover {
-    background-color: rgba(240, 247, 238, 0.2);
-}
-
-nav a.active {
-    background-color: #f0f7ee;
-    color: #3b4a47;
+mat-toolbar a.active {
+    background-color: var(--mat-sys-surface-container);
+    color: var(--mat-sys-on-surface);
 }
 
 .router-outlet {
@@ -55,8 +35,8 @@ nav a.active {
 }
 
 footer {
-    background-color: #c4d7f2;
-    color: black;
+    background-color: var(--mat-sys-surface-container);
+    color: var(--mat-sys-on-surface);
     padding: 16px;
     text-align: center;
     font-size: 18px;
